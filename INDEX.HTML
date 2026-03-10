@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+text-align:center;
+font-family:Arial;
+overflow:hidden;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+margin-top:100px;
+cursor:pointer;
+}
+
+#surprise{
+display:none;
+margin-top:50px;
+}
+
+#name{
+font-size:40px;
+color:#ff66cc;
+}
+
+#cake{
+font-size:100px;
+}
+
+#message{
+font-size:35px;
+color:yellow;
+}
+
+/* hearts rain */
+
+.heart{
+position:absolute;
+color:red;
+font-size:24px;
+animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Click here for more details</h2>
+
+<button onclick="showSurprise()">CLICK HERE</button>
+
+<div id="surprise">
+
+<div id="name">❤️ Happy Birthday prasad ❤️</div>
+
+<div id="cake">🎂</div>
+
+<div id="message">
+May your day be full of love 💖  
+and happiness 🎉
+</div>
+
+</div>
+
+<script>
+
+function showSurprise(){
+document.getElementById("surprise").style.display="block";
+startHearts();
+}
+
+function startHearts(){
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+
+</html>
